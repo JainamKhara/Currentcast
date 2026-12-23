@@ -1,0 +1,12 @@
+.venv
+.venv-verify
+node_modules
+opsd.csv
+.pytest_cache
+__pycache__
+tests
+.git
+currentcast.sqlite3*
+next-workspace/.next
+next-workspace/.env*
+**/node_modules

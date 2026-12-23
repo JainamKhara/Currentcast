@@ -1,0 +1,5 @@
+import {ImageResponse} from 'next/og';
+export const alt='Currentcast: historical electricity demand research';
+export const size={width:1200,height:630};
+export const contentType='image/png';
+export default function Image(){return new ImageResponse(<div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'58px 70px',background:'#f1f0e8',color:'#202923',fontFamily:'sans-serif'}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',borderBottom:'2px solid #202923',paddingBottom:24,fontSize:24,fontWeight:700}}><span>currentcast</span><span style={{fontSize:18,letterSpacing:2}}>HISTORICAL RESEARCH · GERMANY</span></div><div style={{display:'flex',flexDirection:'column',gap:20}}><div style={{fontSize:82,fontWeight:700,letterSpacing:-3,lineHeight:1.05}}>Understanding demand.</div><div style={{fontSize:36,color:'#a54e30'}}>Forecasts, baselines and uncertainty.</div></div><div style={{display:'flex',justifyContent:'space-between',borderTop:'2px solid #202923',paddingTop:22,fontSize:20}}><span>Hourly electricity load · UTC</span><span>Not a live grid monitor</span></div></div>,size)}

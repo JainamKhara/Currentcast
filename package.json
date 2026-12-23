@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "scripts": {
+    "test:browser": "node tests/browser.cjs",
+    "build": "tsc -p tsconfig.json && vite build",
+    "dev:frontend": "vite",
+    "test:research": "node tests/research.cjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "1.57.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

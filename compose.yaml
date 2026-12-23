@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      CURRENTCAST_DB: /data/currentcast.sqlite3
+    volumes:
+      - currentcast-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  web:
+    build:
+      context: .
+      dockerfile: next-workspace/Dockerfile
+    environment:
+      CURRENTCAST_BACKEND: http://api:8000
+    ports:
+      - "127.0.0.1:${CURRENTCAST_WEB_PORT:-3001}:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  currentcast-data:

@@ -1,0 +1,16 @@
+# Keep local datasets, model artifacts, credentials and builds out of this review repository.
+opsd.csv
+data/
+artifacts/
+static/
+*.sqlite3*
+*.joblib
+*.env
+.env*
+.venv*/
+node_modules/
+.next/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tsbuildinfo
