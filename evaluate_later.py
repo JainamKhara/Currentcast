@@ -14,7 +14,7 @@ from train import ROOT, FEATURES, metrics, sha256
 
 START = pd.Timestamp('2021-03-01T00:00:00Z')
 END = pd.Timestamp('2021-05-01T00:00:00Z')
-EXPECTED_MODEL = '00cfb83d2c39e662f4396b64f2adb9ef30d8df6769fcd96490eb76ce0108b45d'
+EXPECTED_MODEL = 'af6eac1d382d3dc9c54d850a55f5c861676a2d03d7f1a3da55d7aafe99ba5445'
 SNAPSHOT = ROOT / 'data' / 'smard-2021-mar-apr.csv'
 REPORT = ROOT / 'static' / 'later-evaluation.json'
 
@@ -72,7 +72,7 @@ def publish(frame, snapshot_dir, report_path):
             'snapshot_file': snapshot.relative_to(ROOT).as_posix() if snapshot.is_relative_to(ROOT) else str(snapshot),
             'retrieved_at_utc': datetime.now(timezone.utc).isoformat(),
             'source': 'Bundesnetzagentur SMARD, DE total grid load, series 410, CC BY 4.0',
-            'limitations': 'Exploratory cross-source later evaluation; no independently timestamped preregistration, verified real-time availability, or incident labels.'})
+            'limitations': 'Exploratory same-source later evaluation; no independently timestamped preregistration, verified real-time availability, or incident labels.'})
         # Stage the report beside its destination so replacement is atomic on the same filesystem.
         report_temp = None
         try:

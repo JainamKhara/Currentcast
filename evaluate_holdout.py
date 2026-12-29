@@ -37,9 +37,6 @@ def main():
     frame["load"] = pd.to_numeric(frame["load"], errors="coerce")
     frame = frame.drop_duplicates("time").sort_values("time").set_index("time")
     # SMARD uses MWh for an hourly block. The numeric value equals mean MW for that hour.
-    original = prepare()
-    overlap = frame.rename(columns={"load": "load_smard"}).join(original[["load"]].rename(columns={"load": "load_opsd"}), how="inner")
-    overlap = overlap.loc["2020-09-01":"2020-09-30"].dropna()
     lag_source = frame.loc["2020-12-24":"2021-02-28"].asfreq("h")
     for lag in (24, 48, 168):
         lag_source[f"lag{lag}"] = lag_source["load"].shift(lag)
@@ -47,8 +44,8 @@ def main():
     lag_source["weekday"] = lag_source.index.day_of_week
     lag_source["month"] = lag_source.index.month
     holdout = lag_source[(lag_source.index >= START) & (lag_source.index < END)].dropna()
-    if len(holdout) < 1300 or len(overlap) < 500:
-        raise ValueError("Insufficient SMARD holdout or overlap observations")
+    if len(holdout) < 1300:
+        raise ValueError("Insufficient SMARD holdout observations")
     artifact_path = ROOT / "artifacts" / "model.joblib"
     bundle = joblib.load(artifact_path)
     predicted = bundle["model"].predict(holdout[FEATURES])
@@ -69,9 +66,7 @@ def main():
            "daily_baseline": metrics(holdout["load"], holdout["lag24"]),
            "quantile_coverage": round(float(((holdout["load"] >= lo) & (holdout["load"] <= hi)).mean()), 4),
            "quantile_mean_width_mw": round(float(np.mean(hi-lo)), 2),
-           "overlap": {"hours": len(overlap), "mae_between_sources_mw": round(float(np.abs(overlap.load_smard-overlap.load_opsd).mean()), 2),
-                       "max_difference_mw": round(float(np.abs(overlap.load_smard-overlap.load_opsd).max()), 2)},
-           "limitation": "Historical frozen model on a different source, not point-in-time data. No tuning was performed on these observations."}
+           "limitation": "Exploratory same-source evaluation, not verified point-in-time data."}
     snapshot = ROOT / "data"
     snapshot.mkdir(exist_ok=True)
     # Stage the snapshot and keep earlier versions when the upstream series is revised.

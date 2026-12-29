@@ -1,0 +1,3 @@
+# Preserve byte-for-byte snapshot hashes across Windows, Linux and macOS.
+data/*.csv -text
+artifacts/*.joblib binary

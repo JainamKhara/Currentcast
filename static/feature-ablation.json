@@ -1,0 +1,153 @@
+{
+  "title": "Exploratory validation-only feature ablation",
+  "source_sha256": "92c04c861fe5b0b4d2ff48c10acba699e09228137b1c40bd4dd20f82d3a1ae6a",
+  "python": "3.14.7",
+  "scikit_learn": "1.10.0",
+  "seed": 42,
+  "features": {
+    "all_features": [
+      "lag24",
+      "lag48",
+      "lag168",
+      "hour",
+      "weekday",
+      "month"
+    ],
+    "without_48h_lag": [
+      "lag24",
+      "lag168",
+      "hour",
+      "weekday",
+      "month"
+    ],
+    "lags_only": [
+      "lag24",
+      "lag48",
+      "lag168"
+    ],
+    "calendar_only": [
+      "hour",
+      "weekday",
+      "month"
+    ]
+  },
+  "windows": [
+    {
+      "test_window_start": "2019-01-01",
+      "train_end": "2018-11-01T23:00:00+00:00",
+      "validation_start": "2018-11-02T00:00:00+00:00",
+      "validation_end": "2018-12-31T23:00:00+00:00",
+      "validation_hours": 1440,
+      "models": {
+        "all_features": {
+          "mae": 5439.58,
+          "rmse": 6089.54
+        },
+        "without_48h_lag": {
+          "mae": 5972.2,
+          "rmse": 6577.3
+        },
+        "lags_only": {
+          "mae": 2583.79,
+          "rmse": 4411.44
+        },
+        "calendar_only": {
+          "mae": 8418.96,
+          "rmse": 9250.84
+        }
+      },
+      "weekly_baseline": {
+        "mae": 3085.4,
+        "rmse": 5283.33
+      }
+    },
+    {
+      "test_window_start": "2019-07-01",
+      "train_end": "2019-05-01T23:00:00+00:00",
+      "validation_start": "2019-05-02T00:00:00+00:00",
+      "validation_end": "2019-06-30T23:00:00+00:00",
+      "validation_hours": 1440,
+      "models": {
+        "all_features": {
+          "mae": 1914.64,
+          "rmse": 3104.87
+        },
+        "without_48h_lag": {
+          "mae": 1877.03,
+          "rmse": 3013.12
+        },
+        "lags_only": {
+          "mae": 2688.33,
+          "rmse": 4083.15
+        },
+        "calendar_only": {
+          "mae": 2533.12,
+          "rmse": 3912.93
+        }
+      },
+      "weekly_baseline": {
+        "mae": 3034.92,
+        "rmse": 5181.64
+      }
+    },
+    {
+      "test_window_start": "2020-01-01",
+      "train_end": "2019-11-01T23:00:00+00:00",
+      "validation_start": "2019-11-02T00:00:00+00:00",
+      "validation_end": "2019-12-31T23:00:00+00:00",
+      "validation_hours": 1440,
+      "models": {
+        "all_features": {
+          "mae": 1885.53,
+          "rmse": 2726.52
+        },
+        "without_48h_lag": {
+          "mae": 1898.04,
+          "rmse": 2745.74
+        },
+        "lags_only": {
+          "mae": 2716.71,
+          "rmse": 4168.47
+        },
+        "calendar_only": {
+          "mae": 3810.21,
+          "rmse": 5640.86
+        }
+      },
+      "weekly_baseline": {
+        "mae": 3314.74,
+        "rmse": 5221.35
+      }
+    },
+    {
+      "test_window_start": "2020-08-02",
+      "train_end": "2020-06-02T23:00:00+00:00",
+      "validation_start": "2020-06-03T00:00:00+00:00",
+      "validation_end": "2020-08-01T23:00:00+00:00",
+      "validation_hours": 1440,
+      "models": {
+        "all_features": {
+          "mae": 1174.56,
+          "rmse": 1653.52
+        },
+        "without_48h_lag": {
+          "mae": 1165.41,
+          "rmse": 1636.62
+        },
+        "lags_only": {
+          "mae": 1829.08,
+          "rmse": 2731.42
+        },
+        "calendar_only": {
+          "mae": 3535.16,
+          "rmse": 4001.74
+        }
+      },
+      "weekly_baseline": {
+        "mae": 1756.23,
+        "rmse": 2887.84
+      }
+    }
+  ],
+  "limitations": "These previously inspected windows and feature variants are exploratory. No test window was used in these fits or scores. Point-in-time availability and data revisions remain unverified. No weather or holiday data is included."
+}

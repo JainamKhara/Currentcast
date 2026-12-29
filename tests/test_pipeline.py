@@ -30,6 +30,16 @@ def test_missing_hour_is_not_filled_or_used_as_lag(tmp_path):
     assert t[20] + pd.Timedelta(hours=168) not in result.index
 
 
+def test_prepare_accepts_reordered_source_columns(tmp_path):
+    times = pd.date_range("2020-01-01", periods=220, freq="h", tz="UTC")
+    frame = pd.DataFrame({"DE_load_actual_entsoe_transparency": range(220), "utc_timestamp": times})
+    path = tmp_path / "reordered.csv"
+    frame.to_csv(path, index=False)
+    result = prepare(path)
+    assert result.loc[times[200], "load"] == 200
+    assert result.loc[times[200], "lag168"] == 32
+
+
 def test_server_serves_app_and_data():
     client = TestClient(app)
     assert client.get("/").status_code == 200
@@ -53,7 +63,7 @@ def test_forecast_endpoint_matches_saved_model_and_validates_inputs():
     data = client.get("/api/backtest").json()
     row = data["rows"][0]
     # Get the true inputs from source, if available; this also checks production model parity.
-    if not (ROOT / "opsd.csv").exists():
+    if not (ROOT / "data" / "smard-load.csv").exists():
         pytest.skip("Source CSV not present")
     feature_row = prepare().loc[pd.Timestamp(row["time"])]
     payload = {"target_time": row["time"], **{key: float(feature_row[key]) for key in ("lag24", "lag48", "lag168")}}
@@ -79,10 +89,10 @@ def test_forecast_synthetic_fixture_without_source_csv():
     response = client.post("/api/forecast", json=payload)
     assert response.status_code == 200
     result = response.json()
-    assert result["model_sha256"] == "00cfb83d2c39e662f4396b64f2adb9ef30d8df6769fcd96490eb76ce0108b45d"
-    assert result["forecast_mw"] == pytest.approx(45234.7, abs=.1)
-    assert result["quantile_interval_90"]["lower_mw"] == pytest.approx(43714.0, abs=.1)
-    assert result["quantile_interval_90"]["upper_mw"] == pytest.approx(47738.6, abs=.1)
+    assert result["model_sha256"] == "af6eac1d382d3dc9c54d850a55f5c861676a2d03d7f1a3da55d7aafe99ba5445"
+    assert result["forecast_mw"] == pytest.approx(44956.8, abs=.1)
+    assert result["quantile_interval_90"]["lower_mw"] == pytest.approx(43308.5, abs=.1)
+    assert result["quantile_interval_90"]["upper_mw"] == pytest.approx(47599.8, abs=.1)
     assert client.post("/api/forecast", json={**payload, "lag24": -1}).status_code == 422
     assert client.post("/api/forecast", json={**payload, "target_time": "2020-09-30T23:30:00Z"}).status_code == 422
     assert client.post("/api/forecast", json={**payload, "unexpected": 1}).status_code == 422
@@ -222,8 +232,10 @@ def test_feature_ablation_validation_split_stays_before_test():
 
 def test_published_ablation_reports_validation_provenance():
     from feature_ablation import VARIANTS
+    from train import DATA, EXPECTED_SOURCE_SHA256, sha256
+    assert sha256(DATA) == EXPECTED_SOURCE_SHA256
     report = json.loads((ROOT / "static" / "feature-ablation.json").read_text(encoding="utf-8"))
-    assert report["source_sha256"] == "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8"
+    assert report["source_sha256"] == "92c04c861fe5b0b4d2ff48c10acba699e09228137b1c40bd4dd20f82d3a1ae6a"
     assert len(report["windows"]) == 4
     for window in report["windows"]:
         assert pd.Timestamp(window["train_end"]) < pd.Timestamp(window["validation_start"])

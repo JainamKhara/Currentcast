@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "model": "Histogram gradient boosting",
+  "features": [
+    "lag24",
+    "lag48",
+    "lag168",
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "horizon_hours": 24,
+  "seed": 42,
+  "source_sha256": "92c04c861fe5b0b4d2ff48c10acba699e09228137b1c40bd4dd20f82d3a1ae6a",
+  "python": "3.14.7",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.10.0",
+  "source_url": "https://www.smard.de/en/datennutzung",
+  "training_cutoff": "2020-06-02T23:00:00+00:00",
+  "calibration": {
+    "global": {
+      "radius_mw": 2524.53,
+      "coverage": 0.9208,
+      "mean_width_mw": 5049.06
+    },
+    "hourly": {
+      "coverage": 0.8993,
+      "mean_width_mw": 4909.44,
+      "radius_by_hour": {
+        "0": 2323.21,
+        "1": 2044.11,
+        "2": 1888.03,
+        "3": 1849.98,
+        "4": 3519.66,
+        "5": 2237.76,
+        "6": 2375.57,
+        "7": 2786.26,
+        "8": 2351.14,
+        "9": 2808.06,
+        "10": 2721.73,
+        "11": 2747.97,
+        "12": 3372.64,
+        "13": 3124.93,
+        "14": 2594.91,
+        "15": 2437.73,
+        "16": 2140.98,
+        "17": 2294.0,
+        "18": 2783.75,
+        "19": 2615.45,
+        "20": 2129.08,
+        "21": 1954.18,
+        "22": 1821.45,
+        "23": 1990.64
+      }
+    },
+    "quantile": {
+      "coverage": 0.8986,
+      "mean_width_mw": 5022.86,
+      "validation_expansion_mw": 285.12
+    }
+  }
+}

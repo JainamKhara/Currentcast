@@ -1,0 +1,26 @@
+{
+  "target_start": "2021-01-01T00:00:00+00:00",
+  "target_end_exclusive": "2021-03-01T00:00:00+00:00",
+  "expected_hours": 1416,
+  "evaluated_hours": 1416,
+  "hours": 1416,
+  "excluded_hours": 0,
+  "source": "Bundesnetzagentur | SMARD.de, series 410, CC BY 4.0",
+  "model_sha256": "af6eac1d382d3dc9c54d850a55f5c861676a2d03d7f1a3da55d7aafe99ba5445",
+  "snapshot_sha256": "bfaf2d3505a776c73bb2097cab4aef182420eeb77053b5d5fe02cc4fa5e77a79",
+  "model": {
+    "mae": 1557.18,
+    "rmse": 2055.35
+  },
+  "weekly_baseline": {
+    "mae": 3472.31,
+    "rmse": 5033.54
+  },
+  "daily_baseline": {
+    "mae": 4054.37,
+    "rmse": 6236.01
+  },
+  "quantile_coverage": 0.8298,
+  "mean_interval_width_mw": 6155.44,
+  "limitations": "Exploratory same-source later-period check; publication times and revisions are unverified; no incident labels."
+}

@@ -14,11 +14,11 @@ from sklearn.inspection import permutation_importance
 from scipy.stats import ks_2samp
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "opsd.csv"
+DATA = ROOT / "data" / "smard-load.csv"
 OUT = ROOT / "static" / "data.json"
 FEATURES = ["lag24", "lag48", "lag168", "hour", "weekday", "month"]
-SOURCE = "https://data.open-power-system-data.org/time_series/2020-10-06/"
-EXPECTED_SOURCE_SHA256 = "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8"
+SOURCE = "https://www.smard.de/en/datennutzung"
+EXPECTED_SOURCE_SHA256 = "92c04c861fe5b0b4d2ff48c10acba699e09228137b1c40bd4dd20f82d3a1ae6a"
 WINDOWS = ["2019-01-01", "2019-07-01", "2020-01-01", "2020-08-02"]
 
 
@@ -31,7 +31,8 @@ def sha256(path):
 
 
 def prepare(path=DATA, with_report=False):
-    raw = pd.read_csv(path, usecols=["utc_timestamp", "DE_load_actual_entsoe_transparency"])
+    columns = ["utc_timestamp", "DE_load_actual_entsoe_transparency"]
+    raw = pd.read_csv(path, usecols=columns)[columns]
     raw.columns = ["time", "load"]
     raw["time"] = pd.to_datetime(raw["time"], utc=True, errors="coerce")
     raw["load"] = pd.to_numeric(raw["load"], errors="coerce")
@@ -143,7 +144,7 @@ def evaluate_window(df, start):
 def run(allow_other_source=False):
     source_hash = sha256(DATA)
     if source_hash != EXPECTED_SOURCE_SHA256 and not allow_other_source:
-        raise ValueError("Input differs from the documented OPSD snapshot. Verify the file or explicitly use --allow-other-source.")
+        raise ValueError("Input differs from the documented SMARD snapshot. Verify the file or explicitly use --allow-other-source.")
     df, report = prepare(with_report=True)
     summaries = []
     for start in WINDOWS:
@@ -160,7 +161,7 @@ def run(allow_other_source=False):
                 "horizon_hours": 24, "seed": 42, "source_sha256": source_hash,
                 "python": platform.python_version(), "pandas": pd.__version__, "scikit_learn": sklearn.__version__,
                 "source_url": SOURCE, "training_cutoff": summary["train_end"], "calibration": summary["intervals"]}
-    data = {"source": "Open Power System Data, Time series, 2020-10-06", "source_url": SOURCE,
+    data = {"source": "Bundesnetzagentur | SMARD.de, German total grid load, series 410, CC BY 4.0", "source_url": SOURCE,
             "region": "Germany", "unit": "MW", "timezone": "UTC", **summary,
             "rolling_windows": summaries, "quality": report, "manifest": manifest, "rows": rows}
     OUT.parent.mkdir(exist_ok=True)

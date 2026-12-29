@@ -31,7 +31,7 @@ def validation_splits(df, starts=WINDOWS):
 def run(output=OUTPUT):
     source_hash = sha256(DATA)
     if source_hash != EXPECTED_SOURCE_SHA256:
-        raise ValueError('Source does not match the documented OPSD snapshot.')
+        raise ValueError('Source does not match the documented SMARD snapshot.')
     frame = prepare()
     windows = []
     for label, train, validation in validation_splits(frame):

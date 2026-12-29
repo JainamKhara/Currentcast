@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Explore a historical electricity demand forecasting backtest for Germany.">
+  <title>Currentcast — Energy intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/legacy-app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="logo" href="#overview" aria-label="Currentcast home"><span class="logo-mark">ϟ</span><span>current<span class="logo-light">cast</span><small>ENERGY INTELLIGENCE</small></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#overview"><span>◫</span> Overview <b>01</b></a><a href="#forecast"><span>⌁</span> Forecast <b>02</b></a><a href="#anomalies"><span>◎</span> Error alerts <b>03</b></a><a href="#method"><span>▤</span> Methodology <b>04</b></a></nav>
+    <div class="side-bottom"><span class="side-orbit">✳</span><p>Understanding the<br>rhythm of demand.</p><small>PORTFOLIO PROJECT / 01</small></div>
+  </aside>
+  <main id="overview">
+    <header class="topbar"><div><span class="crumb">WORKSPACE</span><span class="slash">/</span> Overview</div><div class="top-right"><span class="status-dot"></span> HISTORICAL BACKTEST <span class="divider"></span> <a href="#method">About the data ↗</a></div></header>
+    <div class="content">
+      <section class="intro">
+        <div><div class="eyebrow"><span class="status-dot"></span> ELECTRICITY DEMAND / GERMANY</div><h1>Energy, in <em>perspective.</em></h1><p>Explore the patterns, predictions and outliers behind the grid.</p></div>
+        <div class="intro-right"><span class="mini-icon">◷</span><div><small>BACKTEST PERIOD</small><strong id="period">Loading data…</strong><span>Hourly observations · UTC</span></div></div>
+      </section>
+      <div id="load-error" class="error" role="alert" hidden></div>
+      <div id="dashboard" hidden>
+        <section class="stats" aria-label="Summary">
+          <article class="stat"><span class="stat-label">AVERAGE DEMAND <i>↗</i></span><strong id="avg">—</strong><small>MW <span> / selected period</span></small></article>
+          <article class="stat"><span class="stat-label">PEAK DEMAND <i>↗</i></span><strong id="peak">—</strong><small>MW <span> / selected period</span></small></article>
+          <article class="stat"><span class="stat-label">MODEL ERROR <i>↗</i></span><strong id="mae">—</strong><small>MW MAE <span> / full test set</span></small></article>
+          <article class="stat stat-dark"><span class="stat-label">ERROR ALERTS <i>↗</i></span><strong id="flag-count">—</strong><small>observations <span> / selected period</span></small></article>
+        </section>
+        <section class="main-grid">
+          <article class="panel chart-panel" id="forecast">
+            <div class="panel-top"><div><span class="kicker">01 / THE FORECAST</span><h2>Reading the rhythm<span>.</span></h2><p>Actual demand and rolling 24-hour-ahead estimates</p></div><div class="range" role="group" aria-label="Time range"><button data-days="1">24H</button><button data-days="7" class="active" aria-pressed="true">7D</button><button data-days="30">30D</button></div></div>
+            <div class="chart-meta"><div><span class="legend actual"></span> Actual demand <span class="legend forecast"></span> Model forecast <span class="legend baseline"></span> Previous week</div><label><input id="baseline-toggle" type="checkbox"> Show weekly baseline</label></div>
+            <div class="chart-tools"><label>Period ending <input type="date" id="end-date"></label><button id="download" type="button">Export selected hours ↓</button></div>
+            <div class="chart-wrap"><svg id="chart" viewBox="0 0 820 300" role="img" aria-label="Electricity demand forecast line chart"></svg></div>
+            <div class="chart-foot"><span id="chart-start">—</span><span>MW · UTC</span><span id="chart-end">—</span></div>
+            <div class="point-control"><label for="point">Inspect an hour</label><input id="point" type="range" min="0" max="0" value="0"><output id="point-detail" for="point" aria-live="polite"></output><p id="coverage" class="table-note"></p></div>
+          </article>
+          <article class="panel insight">
+            <span class="kicker">02 / MODEL PERFORMANCE</span><h2>Measured,<br><em>not assumed.</em></h2><p>Mean absolute error on the final test window, measured in MW. Lower is better.</p>
+            <div class="performance"><div><span>GRADIENT BOOSTING</span><strong id="model-val">—</strong></div><div class="bar"><span id="model-bar"></span></div><div><span>LAST WEEK BASELINE</span><strong id="week-val">—</strong></div><div class="bar baseline-bar"><span id="week-bar"></span></div><div><span>YESTERDAY BASELINE</span><strong id="base-val">—</strong></div><div class="bar baseline-bar"><span id="base-bar"></span></div></div>
+            <div class="insight-note"><span>↗</span><p id="comparison">—</p></div><a class="text-link" href="#method">How we measure <span>↗</span></a>
+          </article>
+        </section>
+        <section class="lower-grid">
+          <article class="panel anomalies" id="anomalies"><div class="section-head"><div><span class="kicker">03 / SIGNALS</span><h2>Forecast error alerts<span>.</span></h2><p>Largest forecast deviations in your selected period</p></div><span class="badge">● &nbsp; STATISTICAL FLAGS</span></div><div class="table-scroll" role="region" aria-label="Forecast error alerts table" tabindex="0"><table><thead><tr><th>DATE / TIME · UTC</th><th>ACTUAL</th><th>FORECAST</th><th>DEVIATION</th><th>STATUS</th></tr></thead><tbody id="anomaly-rows"></tbody></table></div><p class="table-note" id="threshold-note"></p></article>
+          <article class="panel notes" id="method"><span class="kicker">04 / BEHIND THE NUMBERS</span><h2>Built for<br><em>clarity.</em></h2><div class="note-row"><span>01</span><p>Hourly German load from the Bundesnetzagentur | SMARD.de historical archive.</p></div><div class="note-row"><span>02</span><p>Model uses calendar features and load from 24, 48 and 168 hours earlier.</p></div><div class="note-row"><span>03</span><p>Held-out test period. Flags use the 95th percentile of validation absolute errors.</p></div><a class="text-link" href="https://www.smard.de/en/datennutzung" target="_blank" rel="noreferrer">Explore the source <span>↗</span></a></article>
+        </section>
+        <section class="panel evaluation" aria-labelledby="evaluation-title"><span class="kicker">05 / EVALUATION</span><h2 id="evaluation-title">Across the seasons<span>.</span></h2><p>Four expanding training windows, each followed by 60 days of validation and 60 days of testing. Results are retrospective.</p><div class="table-scroll" role="region" aria-label="Seasonal evaluation table" tabindex="0"><table><thead><tr><th>TEST PERIOD · UTC</th><th>MODEL MAE</th><th>LAST WEEK MAE</th><th>YESTERDAY MAE</th></tr></thead><tbody id="evaluation-rows"></tbody></table></div><p class="table-note" id="quality-note"></p><p class="table-note">The threshold was selected after the original final test was inspected. These windows are exploratory, not an untouched final benchmark.</p></section>
+        <footer><span>✳ &nbsp; CURRENTCAST / A PORTFOLIO STUDY</span><span>HISTORICAL DATA · NOT LIVE GRID OPERATIONS</span><a href="#overview">BACK TO TOP ↑</a></footer>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>
+
